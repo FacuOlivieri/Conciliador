@@ -29,6 +29,21 @@ class TipoComprobanteServiceTest {
         assertThat(servicio.reconocer(valor)).isEqualTo(new NoReconocido(valor));
     }
 
+    /** Con guion, raya corta o raya larga; con espacios comunes, duros o saltos de línea. */
+    @ParameterizedTest
+    @ValueSource(strings = {"1 - Factura A", "001-FC A", "1 – FACTURAS A", "1 — Factura A",
+            "1 - Factura A", " 1 - Factura A ", "1 - Factura\nA"})
+    void unCodigoSeguidoDeUnTextoDeSuMismoTipoSeReconoce(String valor) {
+        assertThat(servicio.reconocer(valor)).isInstanceOfSatisfying(Reconocido.class,
+                resultado -> assertThat(resultado.tipo().codigo()).isEqualTo(1));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"1 - Factura B", " 1 - Factura B ", "999 - Factura A", "1-0", "1 -", "1 - ..."})
+    void unCodigoConUnTextoQueNoCorrespondeNoSeReconoce(String valor) {
+        assertThat(servicio.reconocer(valor)).isEqualTo(new NoReconocido(valor));
+    }
+
     /** Es un código válido (el 1 con 100 ceros adelante): solo lo rechaza el largo. */
     @Test
     void unValorDe101CaracteresNoSeReconoce() {

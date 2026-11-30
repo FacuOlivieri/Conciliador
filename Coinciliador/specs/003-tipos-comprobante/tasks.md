@@ -57,7 +57,7 @@ El desglose dio **8 tareas**, dentro del máximo de 10, así que no hace falta d
     - Nulo da no reconocido con valor original `""`.
     - En todos los no reconocidos, el valor original vuelve sin cambios.
 
-[ ] **T6. Servicio: código con texto.** RF-4, RF-7
+[x] **T6. Servicio: código con texto.** RF-4, RF-7
   - La rama `código - texto` de `reconocer`.
   - Hecho cuando: el test suma estos casos:
     - `"1 - Factura A"`, `"001-FC A"` y `"1 – FACTURAS A"` (con raya) dan `Reconocido(001)`.
