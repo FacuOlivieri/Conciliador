@@ -61,6 +61,7 @@ Esta spec cubre solo el primer paso: un catálogo interno con los tipos de compr
 - Un valor de 101 caracteres: no reconocido (RF-10).
 - Un valor de más de 50 caracteres se reconoce con el texto completo, no con el recortado de la vista previa.
 - Un código válido de ARCA que no es habitual en ventas se reconoce igual: el catálogo no filtra por tipo de conciliación.
+- Un catálogo sin ningún tipo: la aplicación no arranca (RF-1).
 
 ## Fuera de alcance
 - El punto de venta, el número de comprobante y la comparación entre archivos.
@@ -217,6 +218,7 @@ Total: 121 tipos, 50 con abreviaturas, 125 abreviaturas.
 | 332 | CERTIFICACION ELECTRONICA (GRANOS) | — |
 
 ## Dudas abiertas
+- Resuelta (2026-11-30): si el catálogo no tiene ningún tipo, la aplicación no arranca en vez de dejar todo como no reconocido.
 - Resuelta (2026-11-26): el contador revisó y aprobó el anexo A tal como está.
 - Resuelta (2026-11-26): la fuente es la tabla de comprobantes del Libro IVA Digital vigente al aprobar la spec.
 - Resuelta (2026-11-26): las abreviaturas las propone Claude y el contador las revisa.

@@ -104,6 +104,7 @@ Paquete base `com.proyecto.Coinciliador`.
 
 **`repository/`**
 - `ICargaRepository` y `CargaEnMemoriaRepository`: guardan la carga en memoria, sin disco, compartida por todas las pestañas. Guardar un lugar no toca el otro y borra la confirmación; `reiniciar(tipo)` descarta todo y deja ambos lugares vacíos con ese tipo.
+- `ICatalogoTipoComprobanteRepository` y `CatalogoTipoComprobanteArchivoRepository` (spec 003): entregan el catálogo de tipos de comprobante. Se lee una sola vez, al arrancar, de `resources/catalogo/tipos-comprobante.tsv` (UTF-8, 121 tipos, copia literal del anexo A de la spec 003); si falta, no tiene ningún tipo, está mal armado o no cumple RF-2, lanza `IllegalStateException` y la aplicación no arranca.
 
 **`exception/`**
 - `ArchivoRechazadoException`: rechazo de un archivo con su `MensajeCarga`; no lleva nombre ni contenido.

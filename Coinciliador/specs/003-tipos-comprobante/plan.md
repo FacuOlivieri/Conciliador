@@ -73,6 +73,7 @@ CatalogoTipoComprobanteArchivoRepository():
     lector = recurso "catalogo/tipos-comprobante.tsv" en UTF-8
     si no existe: lanzar IllegalStateException("falta el catálogo")
     tipos = cada línea no vacía → CatalogoHelper.deLinea
+    si no hay ningún tipo: lanzar IllegalStateException("el catálogo está vacío")   # RF-1
     catalogo = CatalogoHelper.armar(tipos)   # si no cumple RF-2: IllegalStateException con la lista de errores
                                              # (son datos del catálogo, no del usuario)
 

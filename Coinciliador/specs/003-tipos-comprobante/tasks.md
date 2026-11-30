@@ -38,12 +38,13 @@ El desglose dio **8 tareas**, dentro del máximo de 10, así que no hace falta d
     - Un nombre oficial repetido devuelve una lista de 2 tipos.
     - Una forma inexistente devuelve una lista vacía.
 
-[ ] **T4. Catálogo real: `tipos-comprobante.tsv` y `CatalogoTipoComprobanteArchivoRepository`.** RF-1, RF-2, RNF-1, RNF-2
+[x] **T4. Catálogo real: `tipos-comprobante.tsv` y `CatalogoTipoComprobanteArchivoRepository`.** RF-1, RF-2, RNF-1, RNF-2
   - El `.tsv` se genera desde la tabla del anexo A (121 líneas, UTF-8). El repositorio lo lee al arrancar (plan §3.1).
   - Hecho cuando: `CatalogoTipoComprobanteArchivoRepositoryTest` pasa con estos casos:
     - El catálogo tiene 121 tipos.
     - Coincide fila por fila con el anexo A leído de `specs/003-tipos-comprobante/spec.md`: código, nombre exacto con tildes y comillas “T”, y abreviaturas.
     - Un `Reader` con una abreviatura repetida lanza `IllegalStateException`.
+    - Un `Reader` vacío o solo con líneas en blanco lanza `IllegalStateException`.
 
     Además, `contextLoads` sigue en verde.
 
