@@ -82,6 +82,7 @@ Paquete base `com.proyecto.Coinciliador`.
 **`model/`**
 - `TipoComprobante` (spec 003): un tipo de comprobante de ARCA con su código, su nombre oficial y sus abreviaturas (lista inmutable, puede estar vacía).
 - `CatalogoTiposComprobante` (spec 003): el catálogo inmutable con sus dos índices. `buscarCodigo` devuelve el tipo de un código escrito sin ceros adelante (vacío si no existe) y `buscarForma` los tipos que se escriben con una forma normalizada (lista vacía si no hay ninguno).
+- `ResultadoReconocimiento` (spec 003): interfaz sellada con el resultado de reconocer un valor de tipo: `Reconocido` (el tipo) o `NoReconocido` (el valor original sin cambios).
 - `Lugar`: los dos lugares de carga, Propio y Contraparte, con su etiqueta para la vista.
 - `FormatoArchivo`: formato real del archivo (CSV o EXCEL; `.xls` y `.xlsx` son ambos EXCEL).
 - `MensajeCarga`: catálogo de mensajes M1–M11 de la spec 001; única fuente de esos textos. M9–M11 son los fragmentos de "qué falta" para confirmar.
@@ -130,6 +131,7 @@ Paquete base `com.proyecto.Coinciliador`.
 - `TamanoMaximo` y `TamanoMaximoValidator`: restricción de Bean Validation, el archivo no puede superar 10.485.760 bytes (mensaje M2).
 
 **`service/`**
+- `ITipoComprobanteService` y `TipoComprobanteService` (spec 003, en construcción): `reconocer` recibe el valor de tipo de un archivo. Hoy solo reconoce códigos (valores de solo dígitos, con o sin ceros adelante y sin contar los espacios de los extremos); un valor nulo, de más de 100 caracteres, con un código inexistente o con cualquier otra forma queda no reconocido.
 - `ILectorCsvService` y `LectorCsvService`: leen un CSV. Rechazan con M3 (vacío), M5 (no es texto o comillas sin cerrar) o M4 (más de 100.000 filas con datos). Si es válido, detectan codificación y separador, cuentan las filas con datos y arman la vista previa.
 - `ILectorExcelService` y `LectorExcelService`: leen un Excel con POI. Lo abren por contenido (`.xls` o `.xlsx`) y rechazan con M3 (sin hojas listables), M4 (más de 100.000 filas con datos), M5 (no es Excel o dañado) o M6 (cifrado). Calculan las hojas listables (visibles y con al menos una fila con datos): con una devuelven el archivo válido con su resumen; con varias, queda pendiente de elegir hoja. `resumirHoja` arma el resumen de una hoja releyendo los bytes ya guardados. Las celdas se muestran como en Excel, con números en es-AR y todas las fechas en dd/mm/aa; de una fórmula se muestra su resultado guardado y los errores (`#REF!`) tal cual. Un daño que aparece recién al leer las celdas también se rechaza con M5, sin propagar la causa (puede traer datos del archivo).
 - `IAnalizadorArchivoService` y `AnalizadorArchivoService`: según la extensión del nombre, derivan el archivo al lector de CSV (`.csv`) o al de Excel (cualquier otra), y devuelven el estado resultante. Permiten que Propio y Contraparte tengan formatos distintos.

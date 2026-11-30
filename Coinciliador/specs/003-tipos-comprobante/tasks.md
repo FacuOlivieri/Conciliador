@@ -48,7 +48,7 @@ El desglose dio **8 tareas**, dentro del máximo de 10, así que no hace falta d
 
     Además, `contextLoads` sigue en verde.
 
-[ ] **T5. `ResultadoReconocimiento` y `TipoComprobanteService`: códigos y largo.** RF-3, RF-6, RF-10, RF-11
+[x] **T5. `ResultadoReconocimiento` y `TipoComprobanteService`: códigos y largo.** RF-3, RF-6, RF-10, RF-11
   - Primera parte de `reconocer` (plan §3.2): nulo, más de 100 caracteres y solo dígitos.
   - Hecho cuando: `TipoComprobanteServiceTest` pasa con estos casos:
     - `"001"`, `"1"`, `" 1 "` y `"000000000000000000001"` dan `Reconocido(001)`.
