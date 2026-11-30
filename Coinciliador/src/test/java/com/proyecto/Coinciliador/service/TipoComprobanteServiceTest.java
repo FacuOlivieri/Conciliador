@@ -10,9 +10,12 @@ import com.proyecto.Coinciliador.model.TipoComprobante;
 import com.proyecto.Coinciliador.repository.CatalogoTipoComprobanteArchivoRepository;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 
 class TipoComprobanteServiceTest {
 
@@ -44,7 +47,8 @@ class TipoComprobanteServiceTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"1 - Factura B", " 1 - Factura B ", "999 - Factura A", "1-0", "1 -", "1 - ..."})
+    @ValueSource(strings = {"1 - Factura B", " 1 - Factura B ", "999 - Factura A", "1-0", "1 -", "1 - ...",
+            "1 - Factura Aß"})
     void unCodigoConUnTextoQueNoCorrespondeNoSeReconoce(String valor) {
         assertThat(servicio.reconocer(valor)).isEqualTo(new NoReconocido(valor));
     }
@@ -82,7 +86,7 @@ class TipoComprobanteServiceTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"FCE", "NC", "Factura", "Presupuesto", "+1", "-1", "1.0", "1,5", "1,00", "1A",
-            "FC A 0001-00001234"})
+            "FC A 0001-00001234", "FC Aß", "FC Aø", "FC Aº", "FÇ A"})
     void unaFormaQueNoEsDeNingunTipoNoSeReconoce(String valor) {
         assertThat(servicio.reconocer(valor)).isEqualTo(new NoReconocido(valor));
     }
@@ -105,6 +109,14 @@ class TipoComprobanteServiceTest {
     void conUnNombreRepetidoCadaCodigoSigueSirviendo(String valor, int codigo) {
         assertThat(conNombreRepetido().reconocer(valor)).isInstanceOfSatisfying(Reconocido.class,
                 resultado -> assertThat(resultado.tipo().codigo()).isEqualTo(codigo));
+    }
+
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
+    void reconocerNoEscribeElValorEnLaSalida(CapturedOutput salida) {
+        servicio.reconocer("VALOR-SECRETO-123");
+
+        assertThat(salida.getAll()).doesNotContain("VALOR-SECRETO-123");
     }
 
     private static ITipoComprobanteService conNombreRepetido() {

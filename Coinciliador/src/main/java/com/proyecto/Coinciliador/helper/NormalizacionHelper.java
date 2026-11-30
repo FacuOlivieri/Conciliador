@@ -1,22 +1,30 @@
 package com.proyecto.Coinciliador.helper;
 
+import static java.util.stream.Collectors.joining;
+
 import java.text.Normalizer;
 import java.util.Locale;
+import java.util.regex.MatchResult;
+import java.util.regex.Pattern;
 
 /** Funciones puras que dejan un texto listo para comparar tipos de comprobante (RF-3, RF-5, RF-10). */
 public final class NormalizacionHelper {
 
+    /** Letras y dígitos de cualquier alfabeto, con sus marcas; una marca suelta es un signo. */
+    private static final Pattern PALABRA = Pattern.compile("[\\p{L}\\p{Nd}][\\p{L}\\p{Nd}\\p{M}]*");
+
     private NormalizacionHelper() {
     }
 
-    /** Minúsculas, sin tildes ni diéresis (la ñ queda) y solo palabras de a-z, ñ y 0-9 separadas por un espacio. */
+    /** Minúsculas, sin tildes ni diéresis y solo palabras de letras y dígitos separadas por un espacio. */
     public static String normalizar(String texto) {
         if (texto == null) {
             return "";
         }
-        return quitarTildes(texto.toLowerCase(Locale.ROOT))
-                .replaceAll("[^a-zñ0-9]+", " ")
-                .strip();
+        return PALABRA.matcher(quitarTildes(texto.toLowerCase(Locale.ROOT)))
+                .results()
+                .map(MatchResult::group)
+                .collect(joining(" "));
     }
 
     /** Quita los espacios de los extremos, también el espacio duro, que {@code strip()} deja. */
@@ -26,8 +34,8 @@ public final class NormalizacionHelper {
 
     private static String quitarTildes(String texto) {
         String descompuesto = Normalizer.normalize(texto, Normalizer.Form.NFD);
-        // Borra todas las marcas menos la virgulilla de la ñ, que NFC vuelve a unir.
-        String sinMarcas = descompuesto.replaceAll("(?!(?<=n)\\u0303)\\p{M}", "");
+        // Solo el acento agudo y la diéresis; NFC vuelve a unir las demás marcas (ñ, ç).
+        String sinMarcas = descompuesto.replaceAll("[\\u0301\\u0308]", "");
         return Normalizer.normalize(sinMarcas, Normalizer.Form.NFC);
     }
 }

@@ -80,7 +80,8 @@ public final class CatalogoHelper {
     private static List<String> textosSinLetras(List<TipoComprobante> tipos) {
         return tipos.stream()
                 .flatMap(tipo -> textos(tipo)
-                        .filter(texto -> !NormalizacionHelper.normalizar(texto).matches(".*[a-zñ].*"))
+                        .filter(texto -> NormalizacionHelper.normalizar(texto).codePoints()
+                                .noneMatch(Character::isLetter))
                         .map(texto -> error("Sin letras", tipo, texto)))
                 .toList();
     }

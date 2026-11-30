@@ -24,7 +24,25 @@ class NormalizacionHelperTest {
 
     @Test
     void quitaTildesYDieresis() {
-        assertThat(NormalizacionHelper.normalizar("DÉBITO pingüino São")).isEqualTo("debito pinguino sao");
+        assertThat(NormalizacionHelper.normalizar("DÉBITO pingüino güe")).isEqualTo("debito pinguino gue");
+    }
+
+    @ParameterizedTest
+    // las dos últimas llevan marcas que no son tilde ni diéresis
+    @ValueSource(strings = {"aß", "aø", "aº", "fç", "são", "à"})
+    void conservaLasDemasLetrasYMarcas(String valor) {
+        assertThat(NormalizacionHelper.normalizar(valor)).isEqualTo(valor);
+    }
+
+    @Test
+    void conservaLosDigitosDeOtrosAlfabetosYLasMarcasDeSusLetras() {
+        // dígito arábigo-índico y una q con cedilla suelta, que no tiene forma compuesta
+        assertThat(NormalizacionHelper.normalizar("١ q̧")).isEqualTo("١ q̧");
+    }
+
+    @Test
+    void unaMarcaSinLetraNiDigitoEsUnSigno() {
+        assertThat(NormalizacionHelper.normalizar("A ̧ -️ B")).isEqualTo("a b");
     }
 
     @Test

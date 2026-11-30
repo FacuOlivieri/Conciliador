@@ -59,6 +59,11 @@ class CatalogoHelperTest {
     }
 
     @Test
+    void validarCuentaCualquierLetra() {
+        assertThat(CatalogoHelper.validar(List.of(tipo(1, "ß", "ø", "º", "ç")))).isEmpty();
+    }
+
+    @Test
     void validarEncuentraUnaAbreviaturaRepetidaEnOtroTipo() {
         List<TipoComprobante> tipos = List.of(tipo(1, "FACTURAS A", "Fact. A"), tipo(6, "FACTURAS B", "FACT A"));
 

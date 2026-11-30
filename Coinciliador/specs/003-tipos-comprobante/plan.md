@@ -59,7 +59,7 @@ Son deterministas y no tienen efectos secundarios. Se prueban sin Spring y ningu
 
 | Función | Entrada → Salida | RF |
 |---|---|---|
-| `NormalizacionHelper.normalizar` | texto → minúsculas (`Locale.ROOT`), sin tildes ni diéresis pero con la ñ, todo lo que no sea `a-z`, `ñ` o `0-9` pasado a espacio, un solo espacio entre palabras y sin espacios en los extremos. Si recibe nulo, devuelve `""`. | RF-5, RF-10 |
+| `NormalizacionHelper.normalizar` | texto → minúsculas (`Locale.ROOT`), sin tildes (acento agudo) ni diéresis, conservando la ñ y cualquier otra marca; todo lo que no sea una letra o un dígito (de cualquier alfabeto, con sus marcas) pasado a espacio, un solo espacio entre palabras y sin espacios en los extremos. Si recibe nulo, devuelve `""`. | RF-5, RF-10 |
 | `NormalizacionHelper.recortar` | texto → el mismo texto sin los espacios de los extremos, contando también el espacio duro y los demás espacios Unicode. `String.strip()` no sirve para esto porque no quita el espacio duro. | RF-3, RF-4 |
 | `CatalogoHelper.deLinea` | `"001⇥FACTURAS A⇥Factura A\|FC A"` → `TipoComprobante(1, "FACTURAS A", [Factura A, FC A])`. Si la tercera columna está vacía, la lista queda vacía. | RF-1 |
 | `CatalogoHelper.validar` | lista de tipos → lista de errores. Busca: código repetido; nombre o abreviatura sin letras; abreviatura cuya forma normalizada esté en otro tipo, como abreviatura o como nombre oficial. Los nombres oficiales sí pueden repetirse entre tipos, porque RF-9 cubre ese caso. | RF-2 |
@@ -134,7 +134,7 @@ No se pinta nada: la spec deja fuera de alcance mostrar el resultado. `Resultado
 | D5 | El resultado es una interfaz sellada `Reconocido` / `NoReconocido`, con el mismo patrón que `EstadoLugar`. | **`Optional<TipoComprobante>`:** pierde el valor original que pide RF-11. **Lanzar una excepción:** un valor no reconocido es un resultado normal, no un error, y en un archivo de 100.000 filas sería caro. |
 | D6 | El límite de 100 caracteres (RF-10) se aplica en el servicio y devuelve `NoReconocido`. | **`@Size` de Bean Validation sobre el parámetro:** lanzaría `ConstraintViolationException`, y RF-10 pide devolver un resultado. La regla 5 de la constitución ya se cumple en la entrada web: el archivo lo valida la spec 001 al subirlo. Este servicio recibe celdas de ese archivo ya aceptado. |
 | D7 | Un test compara el `.tsv` con la tabla del anexo A, leyendo `specs/003-tipos-comprobante/spec.md`. Maven corre los tests desde `Coinciliador/`. | **Copiar la tabla dentro del test:** quedarían tres copias (spec, recurso y test) que se pueden desalinear sin que nadie lo note. |
-| D8 | Para quitar tildes se usa `java.text.Normalizer` (NFD) y se borran las marcas, protegiendo antes la ñ. | **Una tabla propia de reemplazos (á→a…):** es más código y se pueden olvidar letras. |
+| D8 | Para quitar tildes se usa `java.text.Normalizer` (NFD), se borran solo el acento agudo (U+0301) y la diéresis (U+0308) y se recompone con NFC. La regla de RF-2 "al menos una letra" cuenta cualquier letra. | **Una tabla propia de reemplazos (á→a…):** es más código y se pueden olvidar letras. |
 | D9 | El catálogo se arma una vez y se guarda como record inmutable. El repositorio no necesita `synchronized`. | **Leer el archivo en cada consulta:** es lento y no hace falta, porque el catálogo es fijo (spec, "Catálogo"). |
 
 ## 6. Estrategia de tests

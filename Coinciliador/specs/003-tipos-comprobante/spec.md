@@ -1,5 +1,5 @@
 # Spec 003 — Tipos de comprobante
-Estado: aprobada
+Estado: implementada
 
 ## Contexto y objetivo
 La conciliación de ventas compara los comprobantes que registra la empresa con los que informa ARCA en el Libro IVA Digital. Un comprobante se identifica por su tipo, su punto de venta y su número. ARCA escribe el tipo con un código numérico (por ejemplo, 001 para Facturas A), pero cada empresa usa su propia nomenclatura ("FC A", "Fact. A", "FA"). Para poder comparar, hay que llevar las dos formas a un mismo idioma: el código de ARCA.

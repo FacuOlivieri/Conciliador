@@ -9,7 +9,7 @@ Spec: `spec.md` (aprobada) · Plan: `plan.md` (aprobado)
 - Fuera de estas tareas: proteger el `.tsv` de ataques externos (plan §9, pendiente a futuro).
 
 ## Organización
-El desglose dio **8 tareas**, dentro del máximo de 10, así que no hace falta dividir la spec. El orden sigue el §8 del plan: helpers puros, después el catálogo y al final el servicio.
+El desglose dio **8 tareas** (más T9, una corrección posterior a la validación), dentro del máximo de 10, así que no hace falta dividir la spec. El orden sigue el §8 del plan: helpers puros, después el catálogo y al final el servicio.
 
 ---
 
@@ -74,7 +74,7 @@ El desglose dio **8 tareas**, dentro del máximo de 10, así que no hace falta d
     - Un código no habitual en ventas, `"033"`, se reconoce.
     - Con un catálogo inventado de 2 tipos con el mismo nombre (pasado como lambda), ese nombre da no reconocido (RF-9), pero cada código se reconoce.
 
-[ ] **T8. RNF-3 y cierre.** RNF-3
+[x] **T8. RNF-3 y cierre.** RNF-3
   - Antes de escribir el test, confirmar que `OutputCaptureExtension` existe en Spring Boot 4.2 (con Context7).
   - Hecho cuando:
     - Un test con captura de salida reconoce `"VALOR-SECRETO-123"` y comprueba que ese texto no aparece en la salida.
@@ -82,3 +82,10 @@ El desglose dio **8 tareas**, dentro del máximo de 10, así que no hace falta d
     - El `README.md` tiene una línea por cada clase nueva.
     - `./mvnw test` corre la suite completa en verde.
     - La spec pasa a "implementada" después de `/sdd-validate`.
+
+[x] **T9. Forma normalizada fiel a la spec** (corrección de la validación del 2026-11-30). RF-2, RF-5, RF-7, RF-8
+  - Solo los signos separan palabras y solo se quitan tildes y diéresis (plan §2 y D8).
+  - Hecho cuando:
+    - `"FC Aß"`, `"FC Aø"`, `"FC Aº"`, `"FÇ A"` y `"1 - Factura Aß"` dan no reconocido.
+    - `normalizar` conserva `ß`, `ø`, `º` y `ç`; `"Fáct A"`, `"Caña"` y `"güe"` siguen dando `"fact a"`, `"caña"` y `"gue"`.
+    - El catálogo real sigue cumpliendo RF-2 y `./mvnw test` pasa en verde.
