@@ -44,7 +44,7 @@ public class TipoComprobanteService implements ITipoComprobanteService {
         if (partes.matches()) {
             return porCodigoYTexto(partes.group(1), partes.group(2), original);
         }
-        return new NoReconocido(original);
+        return porNombreOAbreviatura(original);
     }
 
     private ResultadoReconocimiento porCodigo(String codigo, String original) {
@@ -56,6 +56,17 @@ public class TipoComprobanteService implements ITipoComprobanteService {
         CatalogoTiposComprobante catalogo = repositorio.catalogo();
         List<TipoComprobante> delTexto = catalogo.buscarForma(NormalizacionHelper.normalizar(texto));
         return resultado(catalogo.buscarCodigo(sinCeros(codigo)).filter(delTexto::contains), original);
+    }
+
+    /**
+     * Solo vale una forma de un único tipo (RF-5): ninguna (RF-8) o varias (RF-9) no se reconocen.
+     * La forma vacía (RF-10) no está en el índice, porque RF-2 exige letras en nombres y abreviaturas.
+     */
+    private ResultadoReconocimiento porNombreOAbreviatura(String original) {
+        List<TipoComprobante> candidatos =
+                repositorio.catalogo().buscarForma(NormalizacionHelper.normalizar(original));
+        Optional<TipoComprobante> unico = candidatos.stream().findFirst().filter(tipo -> candidatos.size() == 1);
+        return resultado(unico, original);
     }
 
     private static ResultadoReconocimiento resultado(Optional<TipoComprobante> tipo, String original) {

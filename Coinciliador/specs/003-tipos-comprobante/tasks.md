@@ -64,7 +64,7 @@ El desglose dio **8 tareas**, dentro del máximo de 10, así que no hace falta d
     - `"1 - Factura B"`, `"999 - Factura A"` y `"1-0"` dan no reconocido.
     - `"1 -"` da no reconocido.
 
-[ ] **T7. Servicio: nombres, abreviaturas y casos límite restantes.** RF-5, RF-8, RF-9, RF-10
+[x] **T7. Servicio: nombres, abreviaturas y casos límite restantes.** RF-5, RF-8, RF-9, RF-10
   - La última rama de `reconocer` y el resto de los casos límite de la spec.
   - Hecho cuando: el test suma estos casos:
     - `"Fact. A"`, `"FACT A"`, `"fact-a"`, `"Fáct A"`, `"Fact.A"`, `"N/C A"` y `"FACTURAS A"` se reconocen.
